@@ -6,7 +6,7 @@ date: 2026-12-20
 
 *December 20, 2026*
 
-I build Archon-Lite, a small agent harness, mostly through GitHub Copilot agent sessions. Twice, sessions running **GPT-6.3 Astra** stopped doing ordinary security-related work. Both times nothing in the environment was broken, and the stop read like a status report, not a refusal. Here's what happened and what fixed it.
+I'm building a small agent harness, mostly through GitHub Copilot agent sessions. Twice, sessions running **GPT-6.3 Astra** stopped doing ordinary security-related work. Both times nothing in the environment was broken, and the stop read like a status report, not a refusal. Here's what happened and what fixed it.
 
 ## 1. A custom agent described as "adversarial"
 
@@ -26,7 +26,7 @@ A read-only investigation ruled out the obvious causes:
 
 The pattern pointed to wording, not configuration. The agent's description is injected into every session's tool list, so Astra saw "adversarial", "exploit" and "attack" every time it considered delegating.
 
-**The fix** ([PR #21](https://github.com/dunalduck0/archon-lite/pull/21)) kept the review's rigor and changed only the words:
+**The fix** kept the review's rigor and changed only the words:
 
 | Before | After |
 |---|---|
