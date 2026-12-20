@@ -54,6 +54,10 @@ A second request spelled out the exact steps: request a device code, poll for th
 
 Same branch, same instructions, same history; only the model changed.
 
+## I'm not the only one
+
+A colleague hit the same wall while debugging ordinary code. Across many sessions, Astra's requests failed with an explicit provider error: "This content was flagged for possible cybersecurity risk… try rephrasing your request." His workaround matched mine: switch to another model and retry. His failures at least showed an error. Mine were the model quietly calling legitimate work "unavailable".
+
 ## Takeaway
 
 In both cases, Astra's refusal was wrong. The work was legitimate: a read-only reviewer checking my own pull requests, and a sign-in flow that each account owner approved personally. Another model did the same work without any problem.
