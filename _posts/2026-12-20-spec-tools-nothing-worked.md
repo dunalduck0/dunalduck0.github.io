@@ -34,7 +34,7 @@ Every tool got the same "zero-day" prompt: the raw product idea, written exactly
 - isolated workspaces to build and test in;
 - and, for any design question, check the reference platform's source code first.
 
-The full prompt is at the end. Each tool could read the reference source but couldn't change anything.
+Each tool could read the reference source but couldn't change anything.
 
 I judged each tool against my two problems. On over-engineering: did the spec stick to what I asked, or pad it with components, limits and targets I never requested? On intervention: a tool that writes a complete spec on its own is ideal, and one final approval at the end is acceptable. A tool that keeps stopping midway to ask questions is not what I'm after.
 
@@ -181,26 +181,3 @@ I've come to accept that some human interaction is required to turn a raw idea i
 ## Caveats
 
 Each tool ran once, on whatever model it was routed to, so these are impressions from single samples, not measurements. Answers in the assisted runs were simulated by a stand-in. Several tools were blocked by my environment, which says nothing about how they behave elsewhere. No product code was built from any of these specs.
-
-## Reference: the zero-day prompt
-
-This is the product request every tool received, with the name of the reference platform replaced by `<reference>`. Each trial placed it below a separate block of experiment instructions.
-
-```text
-1. Task: build an <reference>-lite based on <reference>.
-
-- Allow up to 10 users, each with GitHub auth
-- Users use browsers such as Edge to access the system
-- All user sessions are public to all. No private sessions
-- Assume the main scenario is to support agent-first coding
-
-2. Environment: strip off all Azure dependency, and replace with an Ubuntu v26 server which sits in the same internet as the users'.
-3. Database: OSS PostgreSQL for database. Support session and memory, as well as their common agent tools e.g. search, query, read and write.
-4. Sessions:
-Support long-running session. Can stop, resume, and occasionally recover from unexpected failures (e.g. internet disconnection, system reboot, system crashes and etc.).
-The user identity of the user message is used to support all agent activities responding to the user message.
-Use Copilot SDK as the basic harness, with a full autonomous workflow to support typical coding task: start from a user task, design, code, create PR, manage PR comments and CIs, and finally merge. Human attention is only required when failures happen.
-5. Leverage techniques such as worktree, dev container or sandbox to make implementation more efficient and secure.
-
-For any design question, first refer to <reference>'s source code for answer. If no answer found, consider if it's necessary to build in such unseen component or feature.
-```
