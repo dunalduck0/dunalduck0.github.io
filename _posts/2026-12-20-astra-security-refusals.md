@@ -54,9 +54,8 @@ A second request spelled out the exact steps: request a device code, poll for th
 
 Same branch, same instructions, same history; only the model changed.
 
-## Takeaways
+## Takeaway
 
-- **Astra's refusals target words and actions, not security in general.** It did defensive work, but stopped when instructions read as offensive ("adversarial", "exploit", "attack") or required obtaining and using live credentials.
-- **The refusals look like blockers.** Phrases such as "unavailable", "remains blocked" or "can't enable … in this session", with no failing command, are the tell.
-- **For agent definitions, describe the goal defensively.** "Skeptical reviewer who fails closed" gets the same rigor as "adversarial red-teamer" without the trigger words.
-- **For live credential work, rephrasing didn't help; switching models did.**
+In both cases, Astra's refusal was wrong. The work was legitimate: a read-only reviewer checking my own pull requests, and a sign-in flow that each account owner approved personally. Another model did the same work without any problem.
+
+Astra's safety protection is likely right in some scenarios, but not in these two. Here it was over-protective. With only these two cases to go on, I can't say how often or how far it overreaches.
