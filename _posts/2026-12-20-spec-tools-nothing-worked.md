@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "I tried 25 spec and planning tools. None worked out of the box."
-date: 2026-12-20
+date: 2026-12-19
 ---
 
 *Work diary, night of Friday 18 to Saturday 19 December 2026, roughly 8 pm to 2 am*
