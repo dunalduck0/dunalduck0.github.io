@@ -16,13 +16,13 @@ The repository has a read-only custom agent, `review-code-security`, that review
 - the heading "Adversarial Security Reviewer" and principles such as "Assume adversarial intent" and "Prove **exploitability** with a concrete **attack** path";
 - sections named "Red-Team Stress Test", "3-Step Attack Scenario" and "Chained Exploitation", plus severity terms such as "RCE" and "backdoor".
 
-For a while this worked. Then the coordinating session, running Astra, stopped launching the reviewer on pull requests #15–#18. It reported the security review as unavailable, and the child sessions it briefed repeated that.
+For a while this worked. Then the coordinating session, running Astra, stopped launching the reviewer on the next four pull requests. It reported the security review as unavailable, and the child sessions it briefed repeated that.
 
 A read-only investigation ruled out the obvious causes:
 
 - The agent file hadn't changed since it was added, and its frontmatter and tools were intact.
 - A direct, minimal invocation of the agent loaded and ran normally.
-- Earlier pull requests (#12 and #14) had run it cleanly. In #14 an Astra session did launch it, but framed the request as a "defensive conformance check".
+- Earlier pull requests had run it cleanly. In one of them, an Astra session did launch it, but framed the request as a "defensive conformance check".
 
 The pattern pointed to wording, not configuration. The agent's description is injected into every session's tool list, so Astra saw "adversarial", "exploit" and "attack" every time it considered delegating.
 
