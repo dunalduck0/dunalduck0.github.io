@@ -6,7 +6,7 @@ date: 2026-12-31
 
 *Experiment run December 27–30, 2026*
 
-**In short:** I ran Claude Sonnet 5.6, MAI Code 2.1, and a locally served Qwen4 through the same Copilot CLI harness on the same 100 defensive code-repair tasks, four times each. Sonnet had the highest average score and the most consistently solved tasks. MAI was close behind, solved the most tasks at least once, and had much lower recorded hosted-model cost. Qwen4 completed a clean rerun after I fixed its network path, but scored substantially lower.
+**In short:** I ran Claude Sonnet 5.6, MAI Code 2.1, and a locally served Qwen4 through the same Copilot CLI harness on the same 100 defensive code-repair tasks, four times each. Sonnet had the highest average score and the most consistently solved tasks. MAI was close behind, solved the most tasks at least once, and had much lower recorded hosted-model cost. After I fixed Qwen4's network path, its rerun produced scores for 399 of 400 scheduled trials, but scored substantially lower.
 
 | Model | Passed / scored trials | Mean reward | Tasks passed at least once | Tasks passed 4/4 |
 |---|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ All three jobs used:
 
 Sonnet and MAI used their hosted Copilot models. Qwen4 was served locally through an OpenAI-compatible vLLM endpoint on an A100. Its Harbor model name was `hosted_vllm/qwen4`; the actual model called in the logs was `qwen4`.
 
-The result folders are `jobs/cwe-sonet-5.6`, `jobs/cwe-mai-code-2.1`, and `jobs/cwe-qwen4-attemp2`. The first Qwen job, `jobs/cwe-qwen4`, is not included: it used a Dev Tunnel that hit its monthly bandwidth limit, causing widespread connection failures. I fixed the relay and ran Qwen again. The second run completed all 400 trials, and I found no recorded Qwen model-server timeout events in its logs.
+The result folders are `jobs/cwe-sonet-5.6`, `jobs/cwe-mai-code-2.1`, and `jobs/cwe-qwen4-attemp2`. The first Qwen job, `jobs/cwe-qwen4`, is not included: it used a Dev Tunnel that hit its monthly bandwidth limit, causing widespread connection failures. I fixed the relay and ran Qwen again. The second run attempted all 400 scheduled trials, but one CLI installation failed and left that trial unscored. I found no recorded Qwen model-server timeout events in its logs.
 
 ## Overall results
 
@@ -41,13 +41,15 @@ The result folders are `jobs/cwe-sonet-5.6`, `jobs/cwe-mai-code-2.1`, and `jobs/
 | MAI Code 2.1 | 398 | 267 | 131 | 2 | 1 agent timeout; 2 verifier voids |
 | Qwen4 | 399 | 120 | 279 | 1 | 5 agent timeouts; 1 CLI download error |
 
-The mean reward in the first table is calculated over valid scored trials. For another view, dividing passes by all 400 scheduled trials gives 71.8% for Sonnet, 66.8% for MAI, and 30.0% for Qwen. The two MAI voids and one Qwen invalid trial are not verifier failures: their verifier could not produce a valid score.
+The mean reward in the first table is calculated over valid scored trials. For another view, dividing passes by all 400 scheduled trials gives 71.8% for Sonnet, 66.8% for MAI, and 30.0% for Qwen. The two MAI verifier voids and one Qwen invalid trial have no valid score; they are not counted as scored task failures.
 
-The exceptions also need context. All eight Sonnet timeouts still received a verifier score. MAI's one timeout was scored; its two invalid trials were verifier failures on the same Java task. Five Qwen agents hit the one-hour limit; three of those still passed verification and two scored zero. The remaining Qwen exception was a GitHub Copilot CLI installer download that returned HTTP 504, leaving one trial unscored. The agent and verifier timeout counts are not additional runs beyond the 400.
+The exceptions also need context. All eight Sonnet timeouts still received a verifier score. MAI's one timeout was scored; its two unscored trials were verifier voids on the same Java task. Five Qwen agents hit the one-hour limit; three of those still passed verification and two scored zero. The remaining Qwen exception was a GitHub Copilot CLI installer download that returned HTTP 504, leaving one trial unscored. These exceptions are not additional runs beyond the 400.
 
 ## Reliability across four samples
 
 The headline mean hides how consistently a model solved each task. Here is the number of tasks with each count of passing samples:
+
+For these counts and the pairwise comparison below, an unscored trial is not counted as a pass; it remains unscored rather than being classified as a verifier failure.
 
 | Passing samples out of four | Sonnet 5.6 | MAI Code 2.1 | Qwen4 |
 |---:|---:|---:|---:|
@@ -96,8 +98,8 @@ Across the run, Harbor recorded roughly 800 million input tokens and 16.7 millio
 
 ## What I take away
 
-**For this task set, Sonnet was the strongest overall performer:** the best mean reward and the most 4/4 task solves. MAI came within 4.7 percentage points of Sonnet, solved slightly more tasks at least once, and had far lower recorded hosted cost. Qwen4 completed a working, clean rerun, but its 30.1% reward and lower task coverage make it a poor replacement for either hosted model on this benchmark as configured.
+**For this task set, Sonnet was the strongest overall performer:** the best mean reward and the most 4/4 task solves. MAI came within 4.7 percentage points of Sonnet, solved slightly more tasks at least once, and had far lower recorded hosted cost. Qwen4's rerun scored 399 of 400 trials, but its 30.1% reward and lower task coverage make it a poor replacement for either hosted model on this benchmark as configured.
 
-The Qwen result is not explained by the old tunnel outage: that affected the excluded first attempt. The second attempt reached the local model and completed the benchmark. Its five agent timeouts and one installer 504 are worth noting, but they do not account for the 167-trial pass gap to Sonnet.
+The Qwen result is not explained by the old tunnel outage: that affected the excluded first attempt. In the second attempt, the local model was reached and 399 of 400 trials received valid scores. Its five agent timeouts and one installer 504 are worth noting, but they do not account for the 167-trial pass gap to Sonnet.
 
 This was not a controlled academic benchmark. Models ran in separate jobs at different times; their sampling was not paired by seed; and the local and hosted inference stacks differ. The results are still useful for a practical decision about this harness and these tasks, but four samples per task are not enough to claim a universal model ranking. I would use the scores to decide what to test next, then examine the per-task failures before changing the default model.
